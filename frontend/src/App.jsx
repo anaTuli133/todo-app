@@ -9,7 +9,7 @@ function App() {
   const [updateId, setUpdateId] = useState(null)
 
   const fetchTodos = async () => {
-    const res = await fetch('http://localhost:8000/todos')
+    const res = await fetch('https://todo-app-2-6n3t.onrender.com/todos')
     const data = await res.json()
     setTodos(data)
   }
@@ -18,7 +18,7 @@ function App() {
     if (!task) return
 
     if (isUpdate) {
-      await fetch(`http://localhost:8000/todos/${updateId}`, {
+      await fetch(`https://todo-app-2-6n3t.onrender.com/todos/${updateId}`, {
         method: 'PUT',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ task, priority })
@@ -31,7 +31,7 @@ function App() {
       formData.append('priority', priority)
       if (image) formData.append('image', image)
 
-      await fetch('http://localhost:8000/create/todo', {
+      await fetch('https://todo-app-2-6n3t.onrender.com/create/todo', {
         method: 'POST',
         body: formData
       })
@@ -44,7 +44,7 @@ function App() {
   }
 
   const handleDelete = async (id) => {
-    await fetch(`http://localhost:8000/todos/${id}`, { method: 'DELETE' })
+    await fetch(`https://todo-app-2-6n3t.onrender.com/todos/${id}`, { method: 'DELETE' })
     fetchTodos()
   }
 
@@ -94,8 +94,8 @@ function App() {
             {todo.path && (
               <div>
                 {todo.path.match(/\.(mp4|wmv|avi|mov)$/i)
-                  ? <video width={200} controls src={`http://localhost:8000/${todo.path}`} style={{ marginTop: '8px', display: 'block' }} />
-                  : <img src={`http://localhost:8000/${todo.path}`} alt="todo" width={50} style={{ marginTop: '8px' }} />
+                  ? <video width={200} controls src={`https://todo-app-2-6n3t.onrender.com/${todo.path}`} style={{ marginTop: '8px', display: 'block' }} />
+                  : <img src={`https://todo-app-2-6n3t.onrender.com/${todo.path}`} alt="todo" width={50} style={{ marginTop: '8px' }} />
                 }
               </div>
             )}
